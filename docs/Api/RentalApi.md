@@ -27,7 +27,7 @@ All URIs are relative to https://api.smspool.net, except if the operation define
 ## `purchaseRental()`
 
 ```php
-purchaseRental($id, $days, $service_id, $create_token, $city, $state, $zipcode): mixed
+purchaseRental($id, $days, $idempotency_key, $service_id, $create_token, $city, $state, $zipcode): mixed
 ```
 
 Order Rental
@@ -51,6 +51,7 @@ $apiInstance = new SMSPool\Api\RentalApi(
 );
 $id = 56; // int | Rental ID retrieved from Retrieve Rental IDs
 $days = 56; // int
+$idempotency_key = 3f1c2c0e-7d5b-4a52-9a53-1f6f0f0f2b11; // string
 $service_id = 56; // int | Optional value on which service you'd purchase the rental for
 $create_token = 56; // int | Create a rental token which allows you to share this specific rental
 $city = 'city_example'; // string
@@ -58,7 +59,7 @@ $state = 'state_example'; // string
 $zipcode = 'zipcode_example'; // string
 
 try {
-    $result = $apiInstance->purchaseRental($id, $days, $service_id, $create_token, $city, $state, $zipcode);
+    $result = $apiInstance->purchaseRental($id, $days, $idempotency_key, $service_id, $create_token, $city, $state, $zipcode);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling RentalApi->purchaseRental: ', $e->getMessage(), PHP_EOL;
@@ -71,6 +72,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **int**| Rental ID retrieved from Retrieve Rental IDs | |
 | **days** | **int**|  | |
+| **idempotency_key** | **string**|  | [optional] |
 | **service_id** | **int**| Optional value on which service you&#39;d purchase the rental for | [optional] |
 | **create_token** | **int**| Create a rental token which allows you to share this specific rental | [optional] |
 | **city** | **string**|  | [optional] |
@@ -623,6 +625,8 @@ rentalRetrieveMessages($rental_code): mixed
 
 Retrieve Rental Messages
 
+Successful answers are cached for 3 seconds per rental, so polling faster than that returns the same data.
+
 ### Example
 
 ```php
@@ -791,6 +795,8 @@ rentalRetrieveStatus($rental_code): mixed
 
 Retrieve Rental Status
 
+Successful answers are cached for 3 seconds per rental, so polling faster than that returns the same data.
+
 ### Example
 
 ```php
@@ -918,11 +924,15 @@ Retrieve Rental Stock
 require_once(__DIR__ . '/vendor/autoload.php');
 
 
+// Configure Bearer authorization: bearerAuth
+$config = SMSPool\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
 
 $apiInstance = new SMSPool\Api\RentalApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $id = 56; // int | The rental ID retrieved from `Retrieve Rental IDs`
 $days = 56; // int
@@ -950,7 +960,7 @@ try {
 
 ### Authorization
 
-No authorization required
+[bearerAuth](../../README.md#bearerAuth)
 
 ### HTTP request headers
 
