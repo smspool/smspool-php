@@ -133,7 +133,7 @@ try {
 ## `voucherGenerate()`
 
 ```php
-voucherGenerate($amount): mixed
+voucherGenerate($amount, $idempotency_key): mixed
 ```
 
 Generate voucher
@@ -156,9 +156,10 @@ $apiInstance = new SMSPool\Api\VoucherApi(
     $config
 );
 $amount = 3.4; // float | The amount per promocode
+$idempotency_key = 3f1c2c0e-7d5b-4a52-9a53-1f6f0f0f2b11; // string
 
 try {
-    $result = $apiInstance->voucherGenerate($amount);
+    $result = $apiInstance->voucherGenerate($amount, $idempotency_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VoucherApi->voucherGenerate: ', $e->getMessage(), PHP_EOL;
@@ -170,6 +171,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **amount** | **float**| The amount per promocode | |
+| **idempotency_key** | **string**|  | [optional] |
 
 ### Return type
 
